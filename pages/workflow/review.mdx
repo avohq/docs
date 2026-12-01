@@ -1,0 +1,141 @@
+---
+title: '2. Review changes'
+---
+
+import PageLink from '../../components/PageLink';
+import { Callout } from 'nextra/components';
+
+# Review changes
+
+_Role: Product, Data, Engineering._
+
+Once you have drafted changes to your tracking plan we recommend adding a description of the changes and related product updates before requesting a review from your teammates and any [impacted stakeholders](/data-design/guides/managing-changes-impacting-multiple-stakeholders).  Stakeholder teams can be [configured to be automatically added as required reviewers](/workspace-management/domains#individual-stakeholder-team-settings) on the enterprise plan.
+
+If you've created a [journey](/data-design/avo-tracking-plan/journeys) as part of your planning process, the journey builder serves as a helpful visual guide during review, showing the screens, triggers, and events in context before diving into the detailed tracking plan changes.
+
+The journey builder currently only shows the current state of the journey, after changes. To see the actual data structure changes, navigate to the review screen by clicking "View changes" in the branch header.
+
+## Who should review?
+
+We typically see three types of reviewers:
+
+- **Product team:** Someone who is responsible for the related feature and the user flow defined in a [journey](/data-design/avo-tracking-plan/journeys). They typically review and confirm the journey steps and related triggers and the metrics that the product update is expected to impact.
+- **Data team:** Someone who reviews the data structures connected to the [journey triggers](/data-design/avo-tracking-plan/journeys#journey-triggers) and validates that the changes made are according to the data standard of your company
+- **Engineering team:** The developers who will implement the suggested changes typically review the journey and the [code changes](/data-design/branches/branch-changes) associated with the journey triggers.
+
+For changes impacting multiple stakeholders within your organization, you may also want to pull them in to review and align on the changes:
+
+<PageLink
+  image="/docs/images/svg/analyticsmanager.svg"
+  title="Impacted Stakeholders"
+  description="Managing changes impacting multiple stakeholders"
+  href="/data-design/guides/managing-changes-impacting-multiple-stakeholders"
+/>
+
+<Callout type="info">
+  Note that features for approval workflows and assigned reviews are only available on our paid plans. If you're currently on the Free plan you can start a free trial today to try it out.
+</Callout>
+
+## How to request a review
+
+Step 1. Navigate to the "View Changes" screen. Here you get an overview of all changes made on your branch. We recommend going over your changes and making sure they pass the branch audit before requesting a review. 
+
+Step 2. Mark the branch as "Ready for review", by clicking the button at the top of your review screen or in the branch status section at the bottom of the screen.
+
+![Ready for review](/images/workflow/2.review/ready-for-review.png)
+
+Step 3. Assign one or more reviewers. Click "Assign reviewer" and find the person or [stakeholder team](/data-design/avo-tracking-plan/stakeholder-domains) you want to review your branch. The reviewer will receive an email to let them know, and if you have the Avo Slack integration set up for your workspace, they will be @ mentioned in a Slack notification.
+
+![Assign reviewer](/images/workflow/2.review/assign-reviewer.png)
+
+<Callout type="info" emoji="💡">
+  Follow the same process for requesting branch reviews on Avo as you would for
+  other types of internal requests. For example if your team mostly works in
+  Asana or Jira, create an Asana task or Jira ticket with a link to the branch
+  review screen.
+</Callout>
+
+We highly recommend you set up Slack notifications for your Avo workspace, to get all branch updates and comments sent to a Slack channel of your choice. You will also receive daily reminders of branches pending review.
+
+<PageLink
+  image="/docs/images/svg/dev.svg"
+  title="Slack notifications"
+  description="Learn how to enable Slack notifications in your Avo Workspace"
+  href="/data-design/branches/workspace-notifications"
+/>
+
+Additionally, with approval workflows you can configure how many approvals are required, and which level of user permission is needed to approve before the branch can be merged.
+
+<PageLink
+  image="/docs/images/svg/analyticsmanager.svg"
+  title="Approval workflows"
+  description="Increase the quality of your tracking plan with protected main branch and branch approvals"
+  href="/data-design/branches/approval-workflows"
+/>
+
+## Reviewing journeys
+
+If the branch includes a new or updated [journey](/data-design/avo-tracking-plan/journeys), we recommend using the journey builder as a visual guide when reviewing the changes. The journey builder shows the current state of the journey after the changes and provides helpful context for understanding the tracking requirements.
+
+### How to review a journey
+
+1. **Open the journey** - Navigate to the Journeys tab in the left sidebar and select the journey associated with the branch
+2. **Review the journey visually** - Look at the journey steps, triggers, and connections to understand the user flow and tracking requirements in context
+3. **Review the tracking plan changes** - Navigate to the "View changes" screen to see the detailed changes made to events, properties, and variants. We recommend having the journey open in one window and the tracking plan or code changes in another to see the diff in context of the journey.
+4. **Provide feedback** - Comment on specific changes in the tracking plan or code changes view, to suggest changes or ask questions.
+
+By reviewing the journey first, you get the full context of the user flow before diving into the detailed tracking plan changes. This makes it easier to understand why certain events or properties are needed and how they fit into the overall feature.
+
+## Submitting a review
+
+The role of the reviewer(s) is to make sure that the changes
+
+- Fit your data needs
+- Match the data design standards and conventions of your organization
+- Don't negatively impact other teams using the data you are changing
+- Are feasible for implementation
+
+The Tracking plan changes tab summarizes the changes that have been suggested on the branch. You can use the filtering options to focus on the most relevant changes for your review. If a journey was created, use it as a visual reference to understand the context of the changes.
+
+<Callout type="info" emoji="💡">
+  Coming soon: Dev mode for journey builder. This will allow you to see the actual data structure changes in the journey builder in the form of code snippets.
+</Callout>
+
+### Filtering changes
+
+When reviewing branches that have undergone multiple rounds of changes, you can filter the changes view to focus only on recent modifications. This prevents reviewers from having to re-review changes they've already seen.
+
+Use the "Show changes since" dropdown to view changes since:
+
+- **Branch was created** (default) - All changes on the branch
+- **Your last review** - Only changes made since you last reviewed 
+- **Specific actions** - Changes since branch status updates, tracking plan updates and comments
+
+![View changes since](/images/workflow/2.review/view-changes-since.png)
+
+### Commenting on changes
+
+From the "view changes screen", you can comment on every item that has been introduced or changed on your branch, ask questions and suggest changes.
+
+You can click into each item on the review screen to see more details about the items being changed. Comments made in the item details view will be represented on the review screen.
+
+You can add a comment at the bottom of the review to discuss the overall branch or request changes.
+
+![Adding comment](/images/workflow/2.review/branch-comment.png)
+
+_Example: Adding comment to the overall branch_
+
+### Approving the branch or requesting changes
+
+When you are done with the review, if your workspace has [approval workflows](/data-design/branches/approval-workflows) enabled, you can change the branch status to "Request changes" or "Approve".
+
+![Adding comment](/images/workflow/2.review/approve-branch.png)
+
+## What's next?
+
+<PageLink
+  image="/docs/images/svg/analyticsmanager.svg"
+  title="3. Request implementation"
+  description="Learn how to request implementation"
+  href="/workflow/request-implementation"
+/>
