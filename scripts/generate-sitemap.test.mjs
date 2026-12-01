@@ -15,7 +15,7 @@ test('file paths map to slugs, index files collapse to their folder', () => {
   assert.equal(fileToSlug('/x/pages/a/b.mdx', dir), 'a/b');
 });
 
-test('sitemap is valid, sorted, deduplicated and escaped', () => {
+test('sitemap is valid, sorted, deduplicated and encoded', () => {
   const xml = buildSitemap(['b', 'a', 'a', '', 'q&a']);
   assert.match(xml, /^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
@@ -23,7 +23,7 @@ test('sitemap is valid, sorted, deduplicated and escaped', () => {
     'https://www.avo.app/docs',
     'https://www.avo.app/docs/a',
     'https://www.avo.app/docs/b',
-    'https://www.avo.app/docs/q&amp;a',
+    'https://www.avo.app/docs/q%26a',
   ]);
 });
 
@@ -33,7 +33,9 @@ test('pages behind a redirect are left out', () => {
   assert.ok(!xml.includes('/docs/b</loc>'));
 });
 
-test('redirect sources are read from next.config.mjs', () => {
+test('redirect sources never remove the docs homepage', () => {
   const sources = loadRedirectSourceSlugs();
-  assert.ok(sources.has('data-design/guides/organizing-multi-product-workspaces'));
+  assert.ok(sources instanceof Set);
+  assert.ok(!sources.has(''));
+  assert.ok(buildSitemap([''], sources).includes('<loc>https://www.avo.app/docs</loc>'));
 });

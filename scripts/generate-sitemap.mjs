@@ -35,7 +35,7 @@ export function fileToSlug(file, pagesDir = PAGES_DIR) {
 }
 
 export function slugToUrl(slug) {
-  return slug === '' ? DOCS_BASE : `${DOCS_BASE}/${slug}`;
+  return slug === '' ? DOCS_BASE : `${DOCS_BASE}/${slug.split('/').map(encodeURIComponent).join('/')}`;
 }
 
 const escapeXml = (s) =>
@@ -58,8 +58,15 @@ export function loadRedirectSourceSlugs() {
   const arr = new Function(`return (${m[1]});`)();
   return new Set(
     arr
-      .filter((r) => r && typeof r.source === 'string' && !/[:*]/.test(r.source))
-      .map((r) => r.source.replace(/^\/|\/$/g, '')),
+      .filter(
+        (r) =>
+          r &&
+          typeof r.source === 'string' &&
+          r.basePath !== false && // site-root redirects, not under /docs
+          !/[:*]/.test(r.source),
+      )
+      .map((r) => r.source.replace(/^\/|\/$/g, ''))
+      .filter((slug) => slug !== ''),
   );
 }
 
