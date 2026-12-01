@@ -29,7 +29,7 @@ A **gateway** brings that step into your plan. You describe what the gateway doe
 
 ## How a gateway is modelled
 
-A gateway sits between your sources and your destinations. Events start at your sources, the gateway transforms and enriches them, and your destinations use them. Along the way, Avo can describe and check an event at each **checkpoint**, which is any step in the pipeline: a source, an input, the gateway itself, an output or a destination.
+A gateway sits between your sources and your destinations. Events start at your sources, the gateway transforms and enriches them, and your destinations use them. Each step along the way is a **checkpoint**: a source, an input, the gateway itself, an output or a destination. Avo can describe what an event looks like at every checkpoint, and Inspector can check it at your sources, at the gateway and at each output.
 
 ![Sources such as iOS, Android, web and backend send events into a gateway, such as a CDP, GTM or a homegrown pipeline. The gateway sends them on to analytics, marketing and warehouse destinations. A pink dot marks each input and each output.](/images/gateways/gateway-checkpoints.png)
 

@@ -52,7 +52,8 @@ const agentNoteMarkdown = (task) =>
 //
 // This mirrors the canonical avo.app/llms.txt curation verbatim (sections,
 // page selection, labels, descriptions) so the Cloudflare redirect that points
-// /llms.txt here is content-neutral.
+// /llms.txt here is content-neutral. The Gateways section was added here
+// first, at the Gateways launch: add the same section to avo.app/llms.txt.
 const CURATED_SECTIONS = [
   {
     title: 'Getting started',

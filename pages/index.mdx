@@ -1,5 +1,5 @@
 ---
-description: "Get started with Avo: check what your tag manager, CDP or event pipeline sends to each destination, run your next analytics release through the Avo workflow, find and fix data quality issues with Inspector, or import and audit your existing tracking plan."
+description: "Get started with Avo: check what your gateway sends to each destination, run your next analytics release through the Avo workflow, find and fix data quality issues with Inspector, or audit your tracking plan."
 agentTask: "search your tracking plan, design changes on a branch, set up your gateways and get developers the code and implementation steps"
 ---
 
@@ -27,7 +27,7 @@ don’t think apply to you.
 
 Most events pass through something before they reach a destination: a Google Tag Manager container, a CDP such as Segment or RudderStack, or a service you built yourself. That step renames events, drops properties and sends a different version of each event to Meta, Google Ads, your warehouse and other destinations.
 
-Add that step to your plan as a **gateway**. Avo then works out what each destination should receive, and Inspector checks events at each checkpoint along the way, so you see at which step an event broke, not just that it broke. Your agent sets up the gateway through the Avo MCP, on a branch.
+Add that step to your plan as a **gateway**. Avo then works out what each destination should receive. Inspector checks events at your sources, at the gateway and at each output, so you see at which step an event broke, not just that it broke. Your agent sets up the gateway through the Avo MCP, on a branch.
 
 <PageLink
   image={'/docs/images/svg/analyticsmanager.svg'}
