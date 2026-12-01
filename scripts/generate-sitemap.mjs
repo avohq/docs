@@ -84,7 +84,12 @@ ${urls.map((u) => `  <url><loc>${escapeXml(u)}</loc></url>`).join('\n')}
 
 function main() {
   const slugs = findContentFiles(PAGES_DIR).map((f) => fileToSlug(f));
-  const redirected = loadRedirectSourceSlugs();
+  let redirected = new Set();
+  try {
+    redirected = loadRedirectSourceSlugs();
+  } catch (err) {
+    console.warn(`[generate-sitemap] could not read redirects, not excluding any page: ${err.message}`);
+  }
   const xml = buildSitemap(slugs, redirected);
   fs.mkdirSync(PUBLIC_DIR, { recursive: true });
   fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), xml, 'utf8');
