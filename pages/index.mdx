@@ -13,7 +13,7 @@ import PageLink, { TwoCol } from '../components/PageLink';
 # Get Started With Avo
 
 There are a few ways to get started in Avo, all depending on your immediate needs:
-- [**Check what reaches each destination**](#check-what-reaches-each-destination): For teams that send events through a tag manager, CDP or event pipeline, add that step to your plan as a gateway and see at which step an event broke
+- [**Check what reaches each destination**](#check-what-reaches-each-destination): For teams whose events reach Meta, Google Ads or the warehouse through a tag manager or CDP. Check that each destination gets what the design says, and see at which step an event broke
 - [**Try the Avo workflow**](#try-the-avo-workflow-for-your-next-analytics-release): For teams that want a solid workflow for their next analytics release, create a branch in Avo and define new events and properties visually in context of the user journey
 - [**Find (and fix) your data quality issues**](#find-and-fix-your-data-quality-issues): For teams that are struggling with data quality, install Inspector and get a view of all your data quality issues in one place
 - [**Audit your tracking plan**](#audit-your-tracking-plan): For teams that want a single source of truth for their tracking plan and review their event and property definitions, import your existing tracking plan into Avo or manually create one
@@ -27,7 +27,9 @@ don’t think apply to you.
 
 Most events pass through something before they reach a destination: a Google Tag Manager container, a CDP such as Segment or RudderStack, or a service you built yourself. That step renames events, drops properties and sends a different version of each event to Meta, Google Ads, your warehouse and other destinations.
 
-Add that step to your plan as a **gateway**. Avo then works out what each destination should receive. Inspector checks events at your sources, at the gateway and at each output, so you see at which step an event broke, not just that it broke. Your agent sets up the gateway through the Avo MCP, on a branch.
+Add that step to your plan as a **gateway**. Avo then works out what each destination should receive. Inspector checks events at your sources, at the gateway and at each output. When a campaign looks wrong, you see whether a conversion event broke in your app, in the gateway or at one output, not just that it broke.
+
+Your agent sets up the gateway on a branch, through the Avo MCP. Whoever owns your tag manager or CDP then adds Inspector there. Which checkpoints Inspector checks, and in which environments, depends on your plan. See [Pricing](https://www.avo.app/pricing).
 
 <PageLink
   image={'/docs/images/svg/analyticsmanager.svg'}

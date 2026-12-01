@@ -33,7 +33,13 @@ If you don't have Inspector installed yet, you can learn more about how to get s
 
 ### Validate at each checkpoint
 
-If your events pass through a [gateway](/data-design/avo-tracking-plan/gateways), such as a server-side GTM container or a CDP, add Inspector at the gateway, at each output or both, as well as on your sources. Avo then checks each event against what that checkpoint should receive, and raises issues at the checkpoint where something went wrong. You see whether an event's shape broke in your app, in the gateway or at one output. Inspector checks the events that reach a checkpoint, so an event your gateway drops raises no issue there. To spot one that stopped arriving, open the event's **Event health** tab and compare how many times Inspector saw it at each checkpoint. See [Configuring Inspector Gateways](/inspector/configuring-inspector-gateways).
+If your events pass through a [gateway](/data-design/avo-tracking-plan/gateways), such as a server-side GTM container or a CDP, check them at each step:
+
+1. Add Inspector at the gateway, at each output or both, as well as on your sources. Send an origin hint on every event, so Avo knows which source it came from.
+2. Avo checks each event against what that checkpoint should receive. Issues show at the checkpoint where the event broke: in your app, in the gateway or at one output.
+3. An event your gateway drops raises no issue, because Inspector only checks the events that reach a checkpoint. To spot one, open the event's **Event health** tab and compare how many times Inspector saw it at each checkpoint.
+
+See [Configuring Inspector Gateways](/inspector/configuring-inspector-gateways). Which checkpoints Inspector checks, and in which environments, depends on your plan. See [Pricing](https://www.avo.app/pricing).
 
 ### Validate with Inspector Debugger
 
