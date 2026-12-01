@@ -8,6 +8,10 @@ The Avo workflow is the recommended approach for a team working on an analytics 
 
 The Avo workflow for analytics releases is inspired by the general best practices of software development using branched change management, peer-reviews, and approval workflows.
 
+A release covers your whole pipeline, not only the events your apps send. If your events pass through a tag manager, CDP or event pipeline, add it to your plan as a [gateway](/data-design/avo-tracking-plan/gateways). A branch then shows what each destination will receive, and which gateways need a configuration change before you merge.
+
+**Using an AI agent?** Your agent can do each step below through the [Avo MCP](/reference/avo-mcp/overview): design the change on a branch, write the implementation and check the events. Merging stays a human step in Avo.
+
 1. **[Plan](/workflow/plan)** analytics update
 2. **[Review](/workflow/review)** suggestions
 3. **[Request](/workflow/request-implementation)** implementation instructions with developers

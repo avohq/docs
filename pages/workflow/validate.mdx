@@ -31,6 +31,10 @@ If you don't have Inspector installed yet, you can learn more about how to get s
   href={'/data-design/start-using-inspector'}
 />
 
+### Validate at each checkpoint
+
+If your events pass through a [gateway](/data-design/avo-tracking-plan/gateways), such as a server-side GTM container or a CDP, install Inspector at the gateway and at each output as well as on your sources. Avo then checks each event against what that checkpoint should receive, and raises issues at the checkpoint where something went wrong. You see whether an event broke in your app, in the gateway or on its way to one destination. See [Configuring Inspector Gateways](/inspector/configuring-inspector-gateways).
+
 ### Validate with Inspector Debugger
 
 The [Inspector Debugger](/inspector/inspector-debugger) is the recommended way to validate your tracking implementation during development and staging. It provides a real-time event stream that shows events as they're sent from your application, with immediate validation against your tracking plan on the current branch.

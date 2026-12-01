@@ -91,6 +91,15 @@ const CURATED_SECTIONS = [
     ],
   },
   {
+    title: 'Gateways',
+    entries: [
+      { slug: 'data-design/avo-tracking-plan/gateways', label: 'Gateways overview', desc: 'Bring your tag manager, CDP or event pipeline into your tracking plan, check what each destination such as Meta or Google Ads receives, and find out at which step an event broke.' },
+      { slug: 'data-design/avo-tracking-plan/gateways/set-up-a-gateway', label: 'Set up a gateway', desc: 'Have your agent set up a gateway on a branch through the Avo MCP, then review and merge it.' },
+      { slug: 'data-design/avo-tracking-plan/gateways/transformations', label: 'Transformations', desc: 'Describe what your gateway renames, drops or adds at each checkpoint.' },
+      { slug: 'inspector/configuring-inspector-gateways', label: 'Configuring Inspector gateways', desc: 'Install Inspector at your gateway and its outputs so Avo checks events at each checkpoint.' },
+    ],
+  },
+  {
     title: 'Workflow',
     entries: [
       { slug: 'workflow/overview', label: 'Avo workflow overview', desc: 'Plan, review, implement, validate, and publish analytics changes on branches.' },
