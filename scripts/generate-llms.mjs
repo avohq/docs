@@ -103,7 +103,7 @@ const CURATED_SECTIONS = [
   {
     title: 'Workflow',
     entries: [
-      { slug: 'workflow/overview', label: 'Avo workflow overview', desc: 'Plan, review, implement, validate, and publish analytics changes on branches.' },
+      { slug: 'workflow/overview', label: 'Avo workflow overview', desc: 'Plan, review, implement, validate, and publish analytics changes on branches. Includes a table of what Avo covers at each of the five checkpoints (source, gateway input, gateway, gateway output, destination) in each workflow step.' },
     ],
   },
   {
