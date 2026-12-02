@@ -27,6 +27,13 @@ A **gateway** brings that step into your plan. You describe what the gateway doe
 - **Know what to change in your gateway.** When a branch changes the plan, Avo lists the gateways whose configuration needs an update, before you merge.
 - **Catch a transformation that breaks the plan before you merge.** The branch audit checks each gateway's transformations and flags, for example, a required property an event doesn't have, two properties sent under one name, a drop that can never apply, a transformation with no effect, and inputs that change the same event differently. See [Gateway Rules](/audit/rules#gateway-rules).
 
+## What Avo does not do
+
+- **Avo does not replace your tag manager or CDP.** Your gateway still changes and delivers your events. Avo describes what it should do and checks the events it handles.
+- **Avo does not confirm that a destination received an event.** Inspector checks the event as it leaves the gateway output, after that output's transformations.
+- **Inspector does not check events your gateway drops.** It only checks the events that reach a checkpoint. Compare the counts in an event's **Event health** tab to spot a dropped event.
+- **Avo does not change your tags for you.** It lists what needs to change. Your agent can make the change if it is connected to your tag manager or CDP.
+
 ## How a gateway is modelled
 
 A gateway sits between your sources and your destinations. Events start at your sources, the gateway transforms and enriches them, and your destinations use them. Each step along the way is a **checkpoint**: a source, an input, the gateway itself, an output or a destination. Avo can describe what an event looks like at every checkpoint, and Inspector can check it at your sources, at the gateway and at each output.
@@ -63,3 +70,5 @@ You can also see your gateways from the events in your plan:
 1. [Set up a gateway](/data-design/avo-tracking-plan/gateways/set-up-a-gateway) with your agent through the Avo MCP.
 2. [Install Inspector on the gateway](/inspector/configuring-inspector-gateways) in your server-side GTM container, web GTM container, Segment, RudderStack, or a C#, Node.js, Java or Go service.
 3. Start with one output, such as Meta, and add the rest once events arrive.
+
+For short answers to common questions, see the [Gateways FAQ](/faqs/gateways-faq).

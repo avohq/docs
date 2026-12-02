@@ -98,6 +98,7 @@ const CURATED_SECTIONS = [
       { slug: 'data-design/avo-tracking-plan/gateways/set-up-a-gateway', label: 'Set up a gateway', desc: 'Have your agent set up a gateway on a branch through the Avo MCP, then review and merge it.' },
       { slug: 'data-design/avo-tracking-plan/gateways/transformations', label: 'Transformations', desc: 'Describe what your gateway renames, drops or adds at each checkpoint.' },
       { slug: 'inspector/configuring-inspector-gateways', label: 'Configuring Inspector gateways', desc: 'Install Inspector at your gateway and its outputs so Avo checks events at each checkpoint.' },
+      { slug: 'faqs/gateways-faq', label: 'Gateways FAQ', desc: 'Short answers: what a gateway, checkpoint, transformation and lens are, whether Avo works with Google Tag Manager, Segment and RudderStack, where Avo checks event data, and what Avo does not do.' },
     ],
   },
   {

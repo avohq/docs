@@ -1,8 +1,15 @@
+---
+title: Avo Workflow
+description: "The Avo workflow is six steps for releasing an analytics change: plan, review, request implementation, implement, validate, then merge and publish. Includes a table of what Avo covers at each of the five checkpoints, from your sources through your tag manager or CDP to each destination."
+---
+
 import { FunctionComponent } from 'react';
 
 import PageLink from '../../components/PageLink';
 
 # Avo Workflow
+
+The Avo workflow is six steps for releasing an analytics change: plan, review, request implementation, implement, validate, then merge and publish. It covers the events your sources send and what your tag manager, CDP or event pipeline does to them on the way to each destination.
 
 The Avo workflow is the recommended approach for a team working on an analytics release. The workflow is helpful both when new analytics tracking is being implemented, as well as when existing tracking is being updated.
 
@@ -20,7 +27,7 @@ The Avo workflow for analytics releases is inspired by the general best practice
 
 ## Gateways and AI agents in the workflow
 
-In addition to the events your applications send, a release also covers what your tag manager, CDP or event pipeline does to those events on the way to each destination. Add that step to your plan as a [gateway](/data-design/avo-tracking-plan/gateways) and describe what it changes as [transformations](/data-design/avo-tracking-plan/gateways/transformations). A branch then shows what each gateway output will receive, and which gateway checkpoints need a configuration change before you merge.
+In addition to the events your applications send, a release also covers what your tag manager, such as Google Tag Manager, your CDP, such as Segment or RudderStack, or your event pipeline does to those events on the way to each destination. Add that step to your plan as a [gateway](/data-design/avo-tracking-plan/gateways) and describe what it changes as [transformations](/data-design/avo-tracking-plan/gateways/transformations). A branch then shows what each gateway output will receive, and which gateway checkpoints need a configuration change before you merge.
 
 ![Where your gateway sits. Events pass five checkpoints on the way from your sources to your destinations: sources, where your events start, then your gateway (GTM, a CDP or your own service) with its inputs, what the gateway receives, the gateway itself, where events are changed, and its outputs, what the gateway sends on, then destinations, where the data lands. Avo covers all five.](/images/gateways/where-your-gateway-sits.png)
 
@@ -32,13 +39,13 @@ Avo governs event data at five checkpoints, from the code that sends an event to
 | --- | --- | --- | --- |
 | **Source**: where your events start, in your apps, sites and servers | What each source should send | Tracking code from the plan, with [Avo Codegen](/implementation/avo-codegen-overview) or written by your agent through the [Avo MCP](/reference/avo-mcp/overview) | [Avo Inspector](/inspector/inspector-installation-overview) checks what each source sent |
 | **Gateway input**: what the gateway receives from one source | [Transformations](/data-design/avo-tracking-plan/gateways/transformations) for one source | Update your tag manager, CDP or pipeline to match the branch | Checked at the gateway, after the input's and the gateway's own transformations. An origin hint shows which source each event came from |
-| **Gateway**: where events are changed, in a tag manager such as GTM, a CDP or your own service | Transformations for every event | Update your tag manager, CDP or pipeline to match the branch | Avo Inspector checks every event that passes the gateway's own transformations, before anything output-specific happens. It does not check events those transformations drop. See [Configuring Inspector Gateways](/inspector/configuring-inspector-gateways) |
+| **Gateway**: where events are changed, in a tag manager such as Google Tag Manager (GTM), a CDP such as Segment or RudderStack, or your own service | Transformations for every event | Update your tag manager, CDP or pipeline to match the branch | Avo Inspector checks every event that passes the gateway's own transformations, before anything output-specific happens. It does not check events those transformations drop. See [Configuring Inspector Gateways](/inspector/configuring-inspector-gateways) |
 | **Gateway output**: what the gateway sends on to one destination | Transformations for one destination | Update your tag manager, CDP or pipeline to match the branch | Avo Inspector checks the event after that output's transformations |
-| **Destination**: where the data lands, in analytics, marketing and warehouse tools | No transformations of its own. It receives what its output sends | Nothing to implement | Checked at the output that sends to it |
+| **Destination**: where the data lands, in analytics, marketing and warehouse tools, such as Meta or Google Ads | No transformations of its own. It receives what its output sends | Nothing to implement | Checked at the output that sends to it |
 
 The lens works at all five checkpoints: it shows your tracking plan as that checkpoint receives it. Pick it in the Events view in Avo, or have your agent pass a `checkpoint` to the Avo MCP [`get`](/reference/avo-mcp/tools#get) tool, with kind `source`, `gatewayInput`, `gateway`, `gatewayOutput` or `destination`. Reading the plan at a destination depends on your plan.
 
-You write the plan and its transformations through the Avo MCP, yourself or with your agent. For the gateway, your agent reads the changes on the branch through the Avo MCP and, if it is connected to your tag manager or CDP, updates your tags there. You review, validate and merge. Which checkpoints Inspector checks depends on your plan. See [Pricing](https://www.avo.app/pricing).
+You write the plan and its transformations through the Avo MCP, yourself or with your agent. For the gateway, your agent reads the changes on the branch through the Avo MCP and, if it is connected to your tag manager or CDP, updates your tags there. You review, validate and merge. Which checkpoints Inspector checks depends on your plan. See [Pricing](https://www.avo.app/pricing). For short answers to common questions, see the [Gateways FAQ](/faqs/gateways-faq).
 
 At every step you can look at the plan through a **lens**: your tracking plan as one checkpoint receives it, such as a gateway output or a destination. Pick a lens in the Events view in Avo, or ask your agent, which reads the same thing through the Avo MCP. Reading the plan at a gateway or gateway output is on every plan. Reading it at a destination depends on your plan. See [Pricing](https://www.avo.app/pricing).
 
@@ -66,6 +73,6 @@ For your analytics release cycle (and Avo branches), we recommend following the 
 <PageLink
   image='/docs/images/svg/analyticsmanager.svg'
   title="1. Plan analytics update in Avo branch"
-  description="Learn how to plan an analytic update in Avo branch"
+  description="Decide what to track, create a branch and plan what each source and each gateway checkpoint should send"
   href={('/workflow/plan')}
 />
