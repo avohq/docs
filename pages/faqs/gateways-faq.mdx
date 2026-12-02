@@ -63,7 +63,7 @@ No. Inspector checks the event as it leaves the gateway output, after that outpu
 
 ### What happens to events my gateway drops?
 
-An event your gateway drops raises no issue, because Inspector only checks the events that reach a checkpoint. To spot one, open the event's **Event health** tab and compare how many times Inspector saw it at each checkpoint. To spot an event that one output drops, Inspector needs to be at that output and at a checkpoint before it.
+An event your gateway drops raises no issue, because Inspector only checks the events that reach a checkpoint. To spot one, Inspector needs to be installed before and after the point where the event is dropped: on the source and at the gateway for an event the gateway drops, or at a checkpoint before the output and at the output for an event one output drops. Then open the event's **Event health** tab and compare how many times Inspector saw it at each checkpoint.
 
 ## Setting up
 

@@ -70,5 +70,5 @@ For short answers to common questions, see the [Gateways FAQ](/faqs/gateways-faq
 
 - **Avo does not replace your tag manager or CDP.** Your gateway still changes and delivers your events. Avo describes what it should do and checks the events it handles.
 - **Avo does not confirm that a destination received an event.** Inspector checks the event as it leaves the gateway output, after that output's transformations.
-- **Inspector does not check events your gateway drops.** It only checks the events that reach a checkpoint. Compare the counts in an event's **Event health** tab to spot a dropped event. To spot an event that one output drops, Inspector needs to be at that output and at a checkpoint before it.
+- **Inspector does not check events your gateway drops.** It only checks the events that reach a checkpoint. To spot a dropped event, Inspector needs to be installed before and after the point where the event is dropped, such as on the source and at the gateway. See [Validate at each checkpoint](/workflow/validate#validate-at-each-checkpoint).
 - **Avo does not change your tags for you.** It lists what needs to change. Your agent can make the change if it is connected to your tag manager or CDP.
