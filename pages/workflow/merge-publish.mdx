@@ -21,11 +21,19 @@ You can learn more about using Avo branches in a git workflow at scale here:
   href="/implementation/avo-and-git"
 />
 
+If the branch changes a [gateway](/data-design/avo-tracking-plan/gateways), merge it once your tag manager or CDP is updated as well. After the merge, Inspector checks events at the gateway and its outputs against the merged [transformations](/data-design/avo-tracking-plan/gateways/transformations).
+
 ## Publish tracking plan updates to schema registries
 
 Publishing is a way to push your tracking plan specs from Avo into your other schema registries and downstream tools.
 
 You can configure Avo to auto-publish your tracking changes to your downstream schema registries as soon as an Avo branch is merged. By doing so you ensure that all your schema registries are always kept in sync with your source of truth tracking plan in Avo.
+
+### Publish what a destination receives
+
+If your events pass through a [gateway](/data-design/avo-tracking-plan/gateways), the events a destination receives can differ from the events your sources send: other names, fewer properties, other types. A [Webhook](/publishing/webhook-publishing) or [Amazon S3](/publishing/amazon-s3) integration on the JSON Schema format can publish your tracking plan as one checkpoint receives it, such as a gateway output or a destination, with every transformation on the way applied. Use it to keep your warehouse tables or a destination's schema in sync with what actually arrives there.
+
+Publishing at a checkpoint is in early access. Reach out at [support@avo.app](mailto:support@avo.app) or in the chat bubble in the app to try it.
 
 You can learn more about how to push or pull to keep schema registries in sync, including with publishing, here:
 

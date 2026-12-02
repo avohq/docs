@@ -72,6 +72,14 @@ If Avo Codegen haven’t been set up in your project yet, learn how to set them 
   href="/implementation/start-using-avo-codegen"
 />
 
+## Updating your gateway
+
+If the branch changes what a [gateway](/data-design/avo-tracking-plan/gateways) should do, update your tag manager, CDP or event pipeline to match. The branch's [Code Changes](/data-design/branches/code-changes) tab has a card for each gateway checkpoint that needs an update, with its [transformations](/data-design/avo-tracking-plan/gateways/transformations) as pseudocode, as steps or as YAML. Use it to update your tags.
+
+Your agent can read the branch's gateway changes through the [Avo MCP](/reference/avo-mcp/overview) and tell you which tags to change. If your agent is also connected to your tag manager or CDP, for example through its MCP or API, it can make those changes there for you.
+
+When your tags change first, update the gateway in Avo the same way: ask your agent to change the transformations on a branch. See [Keeping the gateway up to date](/data-design/avo-tracking-plan/gateways/set-up-a-gateway#keeping-the-gateway-up-to-date).
+
 ## What’s next?
 
 <PageLink
