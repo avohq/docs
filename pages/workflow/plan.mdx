@@ -107,6 +107,18 @@ For a comprehensive walkthrough of all journey builder features, see the [Journe
 - **[Event Variants](/data-design/avo-tracking-plan/event-variants)** - A way to define variations of events to handle conditional event scenarios
 - **[Properties](/data-design/avo-tracking-plan/properties)** - The metadata that describes the actions, systems and users involved in the events.
 
+## 1.4 Model what your gateway changes
+
+*Role: Data, or whoever owns your tag manager or CDP*
+
+If the events on your branch pass through a [gateway](/data-design/avo-tracking-plan/gateways), such as a tag manager or CDP, plan what each destination should receive as part of the same branch. A [transformation](/data-design/avo-tracking-plan/gateways/transformations) describes what the gateway does to events at one checkpoint: renaming an event, removing or requiring a property, changing a type or applying a consent rule.
+
+You write transformations through the [Avo MCP](/reference/avo-mcp/overview), yourself or with your agent. For example:
+
+> At the Meta output, send `Order Completed` as `Purchase` and stop sending `search_query`.
+
+Avo then works out what each output receives for the new and changed events on your branch.
+
 ## What’s next?
 
 <PageLink

@@ -1,5 +1,5 @@
 ---
-description: "Get started with Avo: check what your gateway sends to each destination, run your next analytics release through the Avo workflow, find and fix data quality issues with Inspector, or audit your tracking plan."
+description: "Get started with Avo: run your next analytics release through the Avo workflow, find and fix data quality issues from your sources to each destination with Inspector, or audit your tracking plan."
 agentTask: "search your tracking plan, design changes on a branch, set up your gateways and get developers the code and implementation steps"
 ---
 
@@ -13,30 +13,14 @@ import PageLink, { TwoCol } from '../components/PageLink';
 # Get Started With Avo
 
 There are a few ways to get started in Avo, all depending on your immediate needs:
-- [**Check what reaches each destination**](#check-what-reaches-each-destination): For teams whose events reach Meta, Google Ads or the warehouse through a tag manager or CDP. Check that each destination gets what the design says, and see at which step an event broke
 - [**Try the Avo workflow**](#try-the-avo-workflow-for-your-next-analytics-release): For teams that want a solid workflow for their next analytics release, create a branch in Avo and define new events and properties visually in context of the user journey
-- [**Find (and fix) your data quality issues**](#find-and-fix-your-data-quality-issues): For teams that are struggling with data quality, install Inspector and get a view of all your data quality issues in one place
+- [**Find (and fix) your data quality issues**](#find-and-fix-your-data-quality-issues): For teams that are struggling with data quality, install Inspector and get a view of all your data quality issues in one place, from your sources through your tag manager or CDP to each destination
 - [**Audit your tracking plan**](#audit-your-tracking-plan): For teams that want a single source of truth for their tracking plan and review their event and property definitions, import your existing tracking plan into Avo or manually create one
 
 You can do these steps in any order or in parallel, and skip those you
 don’t think apply to you.
 
 **Using an AI agent?** Connect it to the [Avo MCP](/reference/avo-mcp/overview) and it can design changes on a branch, set up your gateways and tell you what any event looks like at each checkpoint. See [Adopting Avo with AI agents](/adopting-avo-with-ai-agents).
-
-## Check what reaches each destination
-
-Most events pass through something before they reach a destination: a Google Tag Manager container, a CDP such as Segment or RudderStack, or a service you built yourself. That step renames events, drops properties and sends a different version of each event to Meta, Google Ads, your warehouse and other destinations.
-
-Add that step to your plan as a **gateway**. Avo then works out what each destination should receive. Inspector checks events at your sources, at the gateway and at each output. When a campaign looks wrong, you see whether a conversion event broke in your app, in the gateway or at one output, not just that it broke.
-
-Your agent sets up the gateway on a branch, through the Avo MCP. Whoever owns your tag manager or CDP then adds Inspector there. Which checkpoints Inspector checks, and in which environments, depends on your plan. See [Pricing](https://www.avo.app/pricing).
-
-<PageLink
-  image={'/docs/images/svg/analyticsmanager.svg'}
-  title="Gateways"
-  description="Bring your tag manager, CDP or event pipeline into your tracking plan"
-  href={'/data-design/avo-tracking-plan/gateways'}
-/>
 
 ## Try the Avo workflow for your next analytics release
 
@@ -69,7 +53,7 @@ Create a workspace in Avo and open your first branch to start defining the event
 ## Find (and fix) your data quality issues
 
 The first step to better analytics governance is knowing what’s wrong with your data today. Avo Inspector gives you an overview of your current state of tracking
-and highlights issues and discrepancies in your live event tracking. Avo then provides you with the tools to systematically get to better data, one resolved issue at a time. 
+and highlights issues and discrepancies in your live event tracking, across your full stack: your sources, your tag manager or CDP, and what each destination receives. Avo then provides you with the tools to systematically get to better data, one resolved issue at a time. 
 
 <br />
 <Zoom>
@@ -83,12 +67,26 @@ and highlights issues and discrepancies in your live event tracking. Avo then pr
 
 Install Inspector to get started. Set up Inspector via your CDP (Customer Data Platform) or GTM  (Google Tag Manager) and start working on your data quality right away. If you don't have a CDP or GTM, install via a custom SDK.
 
-<PageLink
-  image={'/docs/images/svg/analyticsmanager.svg'}
-  title="Get Started With Inspector"
-  description="Install Inspector to get overview of your current state of tracking"
-  href={'/data-design/start-using-inspector'}
-/>
+Most events pass through something before they reach a destination: a Google Tag Manager container, a CDP such as Segment or RudderStack, or a service you built yourself. That step renames events, drops properties and sends a different version of each event to Meta, Google Ads, your warehouse and other destinations.
+
+Add that step to your plan as a **gateway**. Avo then works out what each destination should receive, and Inspector checks events at your sources, at the gateway and at each output. When a campaign looks wrong, you see whether a conversion event broke in your app, in the gateway or at one output, not just that it broke.
+
+Your agent sets up the gateway on a branch, through the Avo MCP. Whoever owns your tag manager or CDP then adds Inspector there. Which checkpoints Inspector checks, and in which environments, depends on your plan. See [Pricing](https://www.avo.app/pricing).
+
+<TwoCol>
+  <PageLink
+    image={'/docs/images/svg/analyticsmanager.svg'}
+    title="Get Started With Inspector"
+    description="Install Inspector to get overview of your current state of tracking"
+    href={'/data-design/start-using-inspector'}
+  />
+  <PageLink
+    image={'/docs/images/svg/analyticsmanager.svg'}
+    title="Gateways"
+    description="Bring your tag manager, CDP or event pipeline into your tracking plan"
+    href={'/data-design/avo-tracking-plan/gateways'}
+  />
+</TwoCol>
 
 ## Audit your tracking plan
 

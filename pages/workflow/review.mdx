@@ -86,6 +86,14 @@ If the branch includes a new or updated [journey](/data-design/avo-tracking-plan
 
 By reviewing the journey first, you get the full context of the user flow before diving into the detailed tracking plan changes. This makes it easier to understand why certain events or properties are needed and how they fit into the overall feature.
 
+## Reviewing gateway transformations
+
+If the branch adds or changes [transformations](/data-design/avo-tracking-plan/gateways/transformations) on a [gateway](/data-design/avo-tracking-plan/gateways), review them like any other change. We recommend adding whoever owns your tag manager or CDP as a reviewer.
+
+- **Check each changed rule.** The branch diff shows each changed transformation as before and after.
+- **Check what each destination will receive.** The branch shows what each gateway output will receive, and which gateway checkpoints need a configuration change before you merge.
+- **Check the branch audit.** It flags transformations that break the plan or have no effect. See [Gateway Rules](/audit/rules#gateway-rules).
+
 ## Submitting a review
 
 The role of the reviewer(s) is to make sure that the changes

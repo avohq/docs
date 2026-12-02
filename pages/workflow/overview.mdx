@@ -20,7 +20,7 @@ The Avo workflow for analytics releases is inspired by the general best practice
 
 ## Gateways and AI agents in the workflow
 
-A release covers your whole pipeline, not only the events your apps send. If your events pass through a tag manager, CDP or event pipeline, add it to your plan as a [gateway](/data-design/avo-tracking-plan/gateways). A branch then shows what each gateway output will receive, and which gateway checkpoints need a configuration change before you merge.
+In addition to the events your applications send, a release also covers what your tag manager, CDP or event pipeline does to those events on the way to each destination. Add that step to your plan as a [gateway](/data-design/avo-tracking-plan/gateways) and describe what it changes as [transformations](/data-design/avo-tracking-plan/gateways/transformations). A branch then shows what each gateway output will receive, and which gateway checkpoints need a configuration change before you merge.
 
 **Using an AI agent?** Your agent can plan and implement through the [Avo MCP](/reference/avo-mcp/overview): design the change on a branch, then write the tracking code from it. You validate the events and merge in Avo.
 
