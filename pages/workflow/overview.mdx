@@ -22,11 +22,11 @@ The Avo workflow for analytics releases is inspired by the general best practice
 
 In addition to the events your applications send, a release also covers what your tag manager, CDP or event pipeline does to those events on the way to each destination. Add that step to your plan as a [gateway](/data-design/avo-tracking-plan/gateways) and describe what it changes as [transformations](/data-design/avo-tracking-plan/gateways/transformations). A branch then shows what each gateway output will receive, and which gateway checkpoints need a configuration change before you merge.
 
-![Where your gateway sits. Events pass five steps on the way from your sources to your destinations: sources, where your events start, then your gateway (GTM, a CDP or your own service) with its inputs, what the gateway receives, the gateway itself, where events are changed, and its outputs, what the gateway sends on, then destinations, where the data lands. Avo covers all five.](/images/gateways/where-your-gateway-sits.png)
+![Where your gateway sits. Events pass five checkpoints on the way from your sources to your destinations: sources, where your events start, then your gateway (GTM, a CDP or your own service) with its inputs, what the gateway receives, the gateway itself, where events are changed, and its outputs, what the gateway sends on, then destinations, where the data lands. Avo covers all five.](/images/gateways/where-your-gateway-sits.png)
 
 At every step you can look at the plan through a **lens**: your tracking plan as one checkpoint receives it, such as a gateway output or a destination. Pick a lens in the Events view in Avo, or ask your agent, which reads the same thing through the Avo MCP. Reading the plan at a gateway or gateway output is on every plan. Reading it at a destination depends on your plan. See [Pricing](https://www.avo.app/pricing).
 
-![See: the lens shows your plan the way each step sees it. Your plan at each source, at each input, at the gateway, at each output and at each destination. The lens is in Avo, in the Avo MCP and at publish.](/images/gateways/workflow-see.png)
+![The lens: at every step, see your tracking plan as one checkpoint receives it. Your plan at each source, at each input, at the gateway, at each output and at each destination. Pick the lens in the Events view in Avo, or ask your agent.](/images/gateways/workflow-lens.png)
 
 **Using an AI agent?** Your agent can plan and implement through the [Avo MCP](/reference/avo-mcp/overview): design the change on a branch, then write the tracking code from it. You validate the events and merge in Avo.
 
