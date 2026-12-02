@@ -130,7 +130,7 @@ Avo supports importing various tracking plan formats. See [supported formats for
 
 ### Importing a JSON Schema
 
-The Importer takes a JSON Schema file as well as a CSV. It reads the same JSON Schema the [Import API](/reference/public-api/import-tracking-plan#json-schema-format) accepts, and processes it the same way, so a file gives the same result from the Importer as from the API.
+The Importer takes a JSON Schema file as well as a CSV. It reads the same JSON Schema the [Import API](/reference/public-api/import-tracking-plan#json-schema-format) accepts and runs the same processing, so a file gives the same result from the Importer as from the API. The one exception is a file with custom field values or PII status on a plan without them, see [Custom fields and PII](#custom-fields-and-pii).
 
 1. Open the Importer from your Avo workspace and drag your `.json` file to the drop zone, or click the drop zone (or select it with Tab and press Enter) and pick the file.
 
