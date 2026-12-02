@@ -37,7 +37,7 @@ If your events pass through a [gateway](/data-design/avo-tracking-plan/gateways)
 
 1. Add Inspector at the gateway, at each output or both, as well as on your sources. Send an origin hint on every event, so Avo knows which source it came from.
 2. Avo checks each event against what that checkpoint should receive. Issues show at the checkpoint where the event broke: in your app, in the gateway or at one output.
-3. An event your gateway drops raises no issue, because Inspector only checks the events that reach a checkpoint. To spot one, open the event's **Event health** tab and compare how many times Inspector saw it at each checkpoint.
+3. An event your gateway drops raises no issue, because Inspector only checks the events that reach a checkpoint. To spot one, open the event's **Event health** tab and compare how many times Inspector saw it at each checkpoint. To spot an event that one output drops, Inspector needs to be at that output and at a checkpoint before it.
 
 To see everything one checkpoint receives, pick a lens in the Events view. The list narrows to the events that reach that checkpoint, with their volume and issues from Inspector and what the [transformations](/data-design/avo-tracking-plan/gateways/transformations) change.
 
