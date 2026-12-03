@@ -13,7 +13,7 @@ import PageLink, { TwoCol } from '../components/PageLink';
 # Get Started With Avo
 
 There are a few ways to get started in Avo, all depending on your immediate needs:
-- [**Try the Avo workflow**](#try-the-avo-workflow-for-your-next-analytics-release): For teams that want a solid workflow for their next analytics release, create a branch in Avo and define new events and properties visually in context of the user journey
+- [**Try the Avo workflow**](#try-the-avo-workflow-for-your-next-analytics-release): For teams that want a solid workflow for their next analytics release, create a branch in Avo and define new events and properties visually in context of the user journey, across your full stack from your sources to each destination
 - [**Find (and fix) your data quality issues**](#find-and-fix-your-data-quality-issues): For teams that are struggling with data quality, install Inspector and get a view of all your data quality issues in one place, from your sources through your tag manager or CDP to each destination
 - [**Audit your tracking plan**](#audit-your-tracking-plan): For teams that want a single source of truth for their tracking plan and review their event and property definitions, import your existing tracking plan into Avo or manually create one
 
@@ -22,7 +22,9 @@ don’t think apply to you.
 
 **Using an AI agent?** Connect it to the [Avo MCP](/reference/avo-mcp/overview) and it can design changes on a branch, set up your gateways and tell you what any event looks like at each checkpoint. See [Adopting Avo with AI agents](/adopting-avo-with-ai-agents).
 
-Avo governs event data at five checkpoints: sources, gateway inputs, the gateway, gateway outputs and destinations. See [what Avo covers at each checkpoint](/workflow/overview#what-avo-covers-at-each-checkpoint).
+Avo governs event data across your full stack, at five checkpoints: sources, gateway inputs, the gateway, gateway outputs and destinations. A gateway is your tag manager, your CDP or a service you built yourself. See [what Avo covers at each checkpoint](/workflow/overview#what-avo-covers-at-each-checkpoint).
+
+![Where your gateway sits. Events pass five checkpoints on the way from your sources to your destinations: sources, where your events start, then your gateway (GTM, a CDP or your own service) with its inputs, what the gateway receives, the gateway itself, where events are changed, and its outputs, what the gateway sends on, then destinations, where the data lands. Avo covers all five.](/images/gateways/where-your-gateway-sits.png)
 
 ## Try the Avo workflow for your next analytics release
 
@@ -32,6 +34,8 @@ highly recommend you try out the Avo Workflow for that release.
 The Avo workflow is a visual way to design your data structures in context of the user journey and covers all the steps required to plan, review,
 request implementation, implement, validate and publish your analytics
 release.
+
+The workflow covers your full stack. In addition to the events your applications send, it also covers what your tag manager, CDP or event pipeline does to them on the way to each destination. You plan those transformations on the same branch as your events, yourself or with your agent.
 
 <br />
 <Zoom>
