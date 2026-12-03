@@ -31,13 +31,17 @@ A **gateway** brings that step into your plan. You describe what the gateway doe
 
 A gateway sits between your sources and your destinations. Events start at your sources, the gateway transforms and enriches them, and your destinations use them. Each step along the way is a **checkpoint**: a source, an input, the gateway itself, an output or a destination. Avo can describe what an event looks like at every checkpoint, and Inspector can check it at your sources, at the gateway and at each output.
 
-![Sources such as iOS, Android, web and backend send events into a gateway, such as a CDP, GTM or a homegrown pipeline. The gateway sends them on to analytics, marketing and warehouse destinations. A pink dot marks each input and each output.](/images/gateways/gateway-checkpoints.png)
+![Events start at your sources, such as web, iOS, Android and backend. They get reshaped in your gateway: GTM, a CDP or a service built by your team. They get used in your destinations: analytics tools such as Mixpanel, Amplitude and GA4, marketing tools such as Meta, Google Ads and TikTok, and warehouses such as Snowflake, BigQuery and Databricks.](/images/gateways/gateway-pipeline.png)
 
 - **Inputs** are the sources that send events into the gateway, such as your web and app sources.
 - **Outputs** are the destinations the gateway sends events to, such as Meta, Google Ads or Pinterest. Each output gets an **output reference**, a short id like `meta-7f3k2q` that you paste into your gateway setup so Avo knows which output an event left from.
 - **Transformations** describe what the gateway changes. They can sit on the gateway, on an input or on an output, and apply to every event, to some events only, or only when a property has a value, such as consent. For example, an output to Pinterest can send `transaction_id` as `order_id`, and an output to Meta can drop a property that holds personal data when consent is rejected.
 
 Read more in [Transformations](/data-design/avo-tracking-plan/gateways/transformations).
+
+This is how the checkpoints line up when Google Tag Manager is the gateway:
+
+![Checkpoints with Google Tag Manager as the gateway. Source checkpoints: Web, iOS and Android. Gateway input checkpoints, each with a transformation: from Web, from iOS, from Android. The gateway checkpoint, with a transformation for all events. Gateway output checkpoints, each with a transformation: to Meta, to Google Ads, to GA4. Destination checkpoints: Meta, Google Ads and GA4. Avo Inspector validates the event against your plan at each source, at the gateway and at each output, which is the last checkpoint before the destination.](/images/gateways/gateway-checkpoints-inspector.png)
 
 ## Where to find gateways in Avo
 
