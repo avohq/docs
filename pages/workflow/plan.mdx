@@ -1,5 +1,6 @@
 ---
 title: '1. Plan analytics update in Avo branch'
+description: "Step 1 of the Avo workflow: decide what to track, create a branch in Avo, design the journey, and plan what your tag manager or CDP should send to each destination as gateway transformations."
 ---
 
 import PageLink from '../../components/PageLink';
@@ -106,6 +107,20 @@ For a comprehensive walkthrough of all journey builder features, see the [Journe
 - **[Events](/data-design/avo-tracking-plan/events)** - The data structure that captures the user actions and system events.
 - **[Event Variants](/data-design/avo-tracking-plan/event-variants)** - A way to define variations of events to handle conditional event scenarios
 - **[Properties](/data-design/avo-tracking-plan/properties)** - The metadata that describes the actions, systems and users involved in the events.
+
+## 1.4 Model what your gateway changes
+
+*Role: Data, or whoever owns your tag manager or CDP*
+
+If the events on your branch pass through a [gateway](/data-design/avo-tracking-plan/gateways), such as a tag manager or CDP, plan what each destination should receive as part of the same branch. A [transformation](/data-design/avo-tracking-plan/gateways/transformations) describes what the gateway does to events at one checkpoint: renaming an event, removing or requiring a property, changing a type or applying a consent rule.
+
+You write transformations through the [Avo MCP](/reference/avo-mcp/overview), yourself or with your agent. For example:
+
+> At the Meta output, send `Order Completed` as `Purchase` and stop sending `search_query`.
+
+![Plan: plan what each checkpoint should receive, on a branch. You write it through the Avo MCP, yourself or with your agent. At the sources, what each source should send. In your gateway, transformations for one source at the inputs, for every event at the gateway and for one destination at the outputs. You review and merge.](/images/gateways/workflow-plan.png)
+
+Avo then works out what each output receives for the new and changed events on your branch. To check it, pick a lens in the Events view to see your tracking plan as one checkpoint receives it, such as the Meta output or a destination. Your agent can read the same through the Avo MCP: ask it what an event looks like at any checkpoint. See [Where to find gateways in Avo](/data-design/avo-tracking-plan/gateways#where-to-find-gateways-in-avo). Reading the plan at a gateway or gateway output is on every plan. Reading it at a destination depends on your plan. See [Pricing](https://www.avo.app/pricing).
 
 ## What’s next?
 

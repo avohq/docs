@@ -1,5 +1,6 @@
 ---
 title: '3. Request implementation'
+description: "Step 3 of the Avo workflow: share the code changes on a branch with developers, and the gateway checkpoints that need a configuration update with whoever owns your tag manager or CDP."
 ---
 
 import PageLink from '../../components/PageLink';
@@ -20,6 +21,12 @@ You can copy a link to the branch review screen or even create a shared view ava
   description="Using the branch code changes screen for a simple and accurate implementation"
   href="/data-design/branches/code-changes"
 />
+
+## Request changes to your gateway
+
+If your events pass through a [gateway](/data-design/avo-tracking-plan/gateways), such as a tag manager or CDP, the _Code Changes_ tab also lists each gateway with the number of checkpoints that need a configuration update. Open a gateway to see a card for each of those checkpoints, marked new, updated or removed, with its [transformations](/data-design/avo-tracking-plan/gateways/transformations) as pseudocode, as steps or as YAML.
+
+Share it with whoever owns your tag manager or CDP, the same way you share code changes with developers. Your agent can read the same list through the [Avo MCP](/reference/avo-mcp/tools#get) and tell you which tags to change.
 
 ## What’s next?
 

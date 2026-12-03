@@ -1,0 +1,92 @@
+---
+title: Gateways FAQ
+description: "Answers to common questions about Avo Gateways: what a gateway, checkpoint, transformation and lens are, whether Avo works with Google Tag Manager, Segment and RudderStack, and how Avo checks what Meta, Google Ads and other destinations receive."
+---
+
+# Gateways FAQ
+
+Short answers to common questions about [Gateways](/data-design/avo-tracking-plan/gateways) in Avo.
+
+## What things are
+
+### What is a gateway in Avo?
+
+A gateway is the system your events pass through between your sources and your destinations: a Google Tag Manager container (web or server-side), a CDP such as Segment or RudderStack, or a service you built yourself. In Avo you add it to your tracking plan and describe what it changes, so Avo can work out what each destination should receive. See [Gateways](/data-design/avo-tracking-plan/gateways).
+
+### What is a checkpoint?
+
+A checkpoint is one step on an event's route from the code that sends it to the destination that receives it. There are five kinds: a source, a gateway input, the gateway itself, a gateway output and a destination. See [what Avo covers at each checkpoint](/workflow/overview#what-avo-covers-at-each-checkpoint).
+
+### What is a transformation?
+
+A transformation describes what a gateway does to events at one checkpoint: renaming an event, removing or requiring a property, changing a type or applying a consent rule. It can sit on an input, on the gateway or on an output. See [Transformations](/data-design/avo-tracking-plan/gateways/transformations).
+
+### What is the lens?
+
+The lens shows your tracking plan as one checkpoint receives it, such as the Meta output or a destination, with every transformation on the way applied. Pick it in the Events view in Avo, or have your agent pass a `checkpoint` to the Avo MCP [`get`](/reference/avo-mcp/tools#get) tool.
+
+### What is an origin hint?
+
+An origin hint is a value on every event that reaches the gateway, such as `web`, `ios` or `android`, that names the source the event came from. Without one, Avo can't check the event against your design. See [Tell Avo which source an event came from](/inspector/configuring-inspector-gateways#tell-avo-which-source-an-event-came-from).
+
+## What Avo works with
+
+### Does Avo work with Google Tag Manager?
+
+Yes. You can model a web or server-side Google Tag Manager (GTM) container as a gateway, and install Avo Inspector in it with the Avo Inspector tag template. See [Configuring Inspector Gateways](/inspector/configuring-inspector-gateways).
+
+### Does Avo work with Segment and RudderStack?
+
+Yes. You can model Segment or RudderStack as a gateway and install Avo Inspector there. Inspector also has gateway setups for services written in C#, Node.js, Java and Go.
+
+### Can Avo check what Meta, Google Ads or another destination should receive?
+
+Yes. Add the destination as an output of your gateway and describe what the gateway changes for it. Avo works out what that output should receive, and Avo Inspector checks each event after that output's transformations.
+
+### Does Avo replace my tag manager or CDP?
+
+No. Your gateway still changes and delivers your events. Avo describes what it should do, checks the events it handles and lists what needs to change in it when your plan changes.
+
+## What Avo checks
+
+### Where does Avo check my event data?
+
+Avo Inspector checks events at your sources, at the gateway and at each gateway output. At the gateway it checks every event that passes the gateway's own transformations, before anything output-specific happens. At an output it checks the event after that output's transformations.
+
+### How do I find out where an event broke?
+
+Install Inspector on your sources, at the gateway and at each output. Avo checks each event against what that checkpoint should receive, so an issue shows at the checkpoint where the event broke: in your app, in the gateway or at one output. See [Validate at each checkpoint](/workflow/validate#validate-at-each-checkpoint).
+
+### Does Avo confirm that a destination received an event?
+
+No. Inspector checks the event as it leaves the gateway output, after that output's transformations. It does not confirm that the destination accepted the event.
+
+### What happens to events my gateway drops?
+
+An event your gateway drops raises no issue, because Inspector only checks the events that reach a checkpoint. To spot one, Inspector needs to be installed before and after the point where the event is dropped: on the source and at the gateway for an event the gateway drops, or at a checkpoint before the output and at the output for an event one output drops. Then open the event's **Event health** tab and compare how many times Inspector saw it at each checkpoint.
+
+## Setting up
+
+### How do I set up a gateway?
+
+Ask your AI agent to create it on a branch through the [Avo MCP](/reference/avo-mcp/overview). Avo shows the gateway for review, and you merge the branch as usual. See [Set up a gateway](/data-design/avo-tracking-plan/gateways/set-up-a-gateway).
+
+### Do I need my whole tracking plan in Avo first?
+
+No. Start with one gateway, the sources that feed it and one output, such as Meta, and the events that pass through the gateway.
+
+### Can my AI agent write transformations from my existing tags?
+
+Yes. Give your agent an export of your container (in GTM, **Admin** > **Export Container**), or access to your tag manager or CDP through that tool's own MCP or API. Ask it to compare what each tag sends with your tracking plan and add the differences as transformations on a branch. Check the result before you merge.
+
+### Can my AI agent update my tag manager or CDP?
+
+Your agent can read the gateway changes on a branch through the Avo MCP and tell you which tags to change. If it is also connected to your tag manager or CDP, for example through its MCP or API, it can make those changes there for you.
+
+### Can I publish what a destination receives to my warehouse or a schema registry?
+
+Yes. A [Webhook](/publishing/webhook-publishing) or [Amazon S3](/publishing/amazon-s3) integration on the JSON Schema format can publish your tracking plan as one checkpoint receives it, such as a gateway output or a destination. See [Publish what a destination receives](/workflow/merge-publish#publish-what-a-destination-receives).
+
+### Is Gateways on my plan?
+
+Which checkpoints Inspector checks, reading the plan at a destination, and publishing at a gateway, gateway output or destination depend on your plan. See [Pricing](https://www.avo.app/pricing).

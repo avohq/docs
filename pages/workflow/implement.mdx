@@ -1,5 +1,6 @@
 ---
 title: '4. Implement analytics events'
+description: "Step 4 of the Avo workflow: implement analytics events with or without Avo Codegen, and update your tag manager, CDP or event pipeline to match the gateway changes on the branch."
 ---
 
 import PageLink from '../../components/PageLink';
@@ -71,6 +72,16 @@ If Avo Codegen haven’t been set up in your project yet, learn how to set them 
   description="Start using Avo Codegen"
   href="/implementation/start-using-avo-codegen"
 />
+
+## Updating your gateway
+
+If the branch changes what a [gateway](/data-design/avo-tracking-plan/gateways) should do, update your tag manager, CDP or event pipeline to match. The branch's [Code Changes](/data-design/branches/code-changes) tab has a card for each gateway checkpoint that needs an update, with its [transformations](/data-design/avo-tracking-plan/gateways/transformations) as pseudocode, as steps or as YAML. Use it to update your tags.
+
+Your agent can read the branch's gateway changes through the [Avo MCP](/reference/avo-mcp/overview) and tell you which tags to change. If your agent is also connected to your tag manager or CDP, for example through its MCP or API, it can make those changes there for you.
+
+![Implement: update your tracking code and your gateway to match the branch. At the sources, your agent writes the tracking code from the plan through the Avo MCP. In the gateway, your agent reads the gateway changes on the branch through the Avo MCP. If it is connected to your tag manager or CDP, it updates your tags there. You validate and merge.](/images/gateways/workflow-implement.png)
+
+When your tags change first, update the gateway in Avo the same way: ask your agent to change the transformations on a branch. See [Keeping the gateway up to date](/data-design/avo-tracking-plan/gateways/set-up-a-gateway#keeping-the-gateway-up-to-date).
 
 ## What’s next?
 
