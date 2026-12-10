@@ -9,7 +9,9 @@ _Import your tracking plan from various sources to get started quickly_
   that tracking plans come in all shapes and sizes. If you don't see your format
   below you can try converting your existing spreadsheet to one of our supported
   formats or [reach out](/help/troubleshooting#contact-us) and we'll support
-  you. You can also import programmatically via the [Import API](/reference/public-api/import-tracking-plan) using JSON Schema format.
+  you. You can also [import a JSON Schema](#importing-a-json-schema), from the
+  Importer or programmatically via the [Import
+  API](/reference/public-api/import-tracking-plan).
 </Callout>
 
 ## What To Import
@@ -126,9 +128,42 @@ Avo supports importing various tracking plan formats. See [supported formats for
 
 4. Review your events and finish the import 🎉
 
+### Importing a JSON Schema
+
+The Importer takes a JSON Schema file as well as a CSV. It reads the same JSON Schema the [Import API](/reference/public-api/import-tracking-plan#json-schema-format) accepts and runs the same processing, so a file gives the same result from the Importer as from the API. The one exception is a file with custom field values or PII status on a plan without them, see [Custom fields and PII](#custom-fields-and-pii).
+
+1. Open the Importer from your Avo workspace and drag your `.json` file to the drop zone, or click the drop zone (or select it with Tab and press Enter) and pick the file.
+
+2. Review your events and properties and finish the import 🎉
+
+#### Accepted JSON shapes
+
+- **Standard JSON Schema**: a `schema.events` object, with one JSON Schema per event. See [Standard JSON Schema](/reference/public-api/import-tracking-plan#standard-json-schema).
+- **Avo JSON Schema export**: an `events` array, as Avo's [JSON Schema export](/reference/public-api/export-tracking-plan) produces it. Use it to re-import an exported tracking plan. See [Avo JSON Schema Export](/reference/public-api/import-tracking-plan#avo-json-schema-export).
+
+Anything the API returns as a warning, such as an unsupported keyword that defaults a property to type `any`, shows as a warning on the review screen. The import still goes through.
+
+#### What the Importer refuses
+
+The Importer shows an error instead of the review screen when:
+
+- **The file is not a JSON Schema Avo can import**: it isn't valid JSON, or it has neither a `schema.events` object nor an `events` array.
+- **Copies of the same property disagree**: the same property appears under several events with different custom field values or PII status, in a workspace where they're imported (see below). The error names the property and the field. Make the copies agree, or keep the value on only one of them, and import again.
+
+#### Custom fields and PII
+
+Custom field values and PII status in the file are imported when the workspace's plan includes [custom fields](/data-design/avo-tracking-plan/governance/custom-fields) and [PII](/data-design/avo-tracking-plan/governance/tagging-pii), for custom fields and PII types that already exist in the workspace.
+
+On a plan without custom fields and PII, or in a global workspace, the Importer skips the custom field values and PII status and imports everything else in the file. A warning on the review screen says what was skipped and why.
+
+<Callout type="info" emoji="💡">
+  The Import API handles this case differently: it refuses a file with custom
+  field values or PII status on a plan without them, and imports nothing.
+</Callout>
+
 ## Supported Formats
 
-Following are the spreadsheet formats the Avo Importer currently supports.
+Following are the spreadsheet formats the Avo Importer currently supports. The Importer also takes a JSON Schema, see [Importing a JSON Schema](#importing-a-json-schema).
 
 We know that tracking plan spreadsheets come in all shapes and sizes. If you don't see your format
 below you can try converting your existing spreadsheet to one of these formats,

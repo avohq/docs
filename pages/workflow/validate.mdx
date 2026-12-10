@@ -1,5 +1,6 @@
 ---
 title: '5. Validate implementation'
+description: "Step 5 of the Avo workflow: check that your implementation matches the tracking plan with Avo Inspector and Avo Codegen. Where Inspector is installed, it also checks events at your gateway and at each gateway output."
 ---
 
 import PageLink from '../../components/PageLink';
@@ -30,6 +31,22 @@ If you don't have Inspector installed yet, you can learn more about how to get s
   description="Use Inspector to improve your tracking plan health"
   href={'/data-design/start-using-inspector'}
 />
+
+### Validate at each checkpoint
+
+If your events pass through a [gateway](/data-design/avo-tracking-plan/gateways), such as a server-side GTM container or a CDP, check them at each step:
+
+1. Add Inspector at the gateway, at each output or both, as well as on your sources. Send an origin hint on every event, so Avo knows which source it came from.
+2. Avo checks each event against what that checkpoint should receive. Issues show at the checkpoint where the event broke: in your app, in the gateway or at one output.
+3. An event your gateway drops raises no issue, because Inspector only checks the events that reach a checkpoint. To spot one, open the event's **Event health** tab and compare how many times Inspector saw it at each checkpoint. To spot an event that one output drops, Inspector needs to be at that output and at a checkpoint before it.
+
+![Checkpoints with Google Tag Manager as the gateway. Source checkpoints: Web, iOS and Android. Gateway input checkpoints, each with a transformation: from Web, from iOS, from Android. The gateway checkpoint, with a transformation for all events. Gateway output checkpoints, each with a transformation: to Meta, to Google Ads, to GA4. Destination checkpoints: Meta, Google Ads and GA4. Avo Inspector validates the event against your plan at each source, at the gateway and at each output, which is the last checkpoint before the destination.](/images/gateways/gateway-checkpoints-inspector.png)
+
+![Validate: Avo Inspector checks each event against what that checkpoint should receive. What each source sent, what the gateway received, with an origin hint that shows which source each event came from, and what each output sends on. Issues show at the checkpoint where the event broke.](/images/gateways/workflow-validate.png)
+
+To see everything one checkpoint receives, pick a lens in the Events view. The list narrows to the events that reach that checkpoint, with their volume and issues from Inspector and what the [transformations](/data-design/avo-tracking-plan/gateways/transformations) change.
+
+See [Configuring Inspector Gateways](/inspector/configuring-inspector-gateways). Which checkpoints Inspector checks, and in which environments, depends on your plan. See [Pricing](https://www.avo.app/pricing).
 
 ### Validate with Inspector Debugger
 
