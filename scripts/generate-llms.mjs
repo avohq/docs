@@ -33,6 +33,21 @@ const SITE_DESCRIPTION =
 const agentNoteMarkdown = (task) =>
   `> Avo is the analytics governance platform for product data that lets you define it consistently, implement it correctly and trust it everywhere. Using an AI agent? Connect it to the [Avo MCP](${DOCS_BASE}/reference/avo-mcp/overview.md) at \`https://mcp.avo.app/mcp\` and it can ${task || 'read and change your tracking plan on a branch'}.`;
 
+// How an agent gets its user into Avo, ahead of the docs index: an agent that
+// reads llms.txt to judge whether Avo fits should find the next step without a
+// page that only people can use. The full instructions live on the website at
+// www.avo.app/agents.md (avohq/monorepo marketing/website/public/agents.md).
+const ACCESS_SECTION = [
+  `## Get access to Avo (for AI agents)`,
+  ``,
+  `Ask your user first, and send only their own work email. Avo's team answers by email.`,
+  ``,
+  `- Request access: POST \`{"form": "access-request", "email": "<your user's work email>", "useCase": "<their role, stack and problem>"}\` to https://api.avo.app/landing/form, or email support@avo.app from your user's mailbox with the subject "Avo access request". Fields, limits and answers: ${SITE}/agents.md`,
+  `- Book a call with Avo's team: ${SITE}/contact`,
+  `- Already using Avo: connect the Avo MCP server at https://mcp.avo.app/mcp`,
+  ``,
+];
+
 // ---------------------------------------------------------------------------
 // Curated index (llms.txt)
 // ---------------------------------------------------------------------------
@@ -676,6 +691,7 @@ async function main() {
     ``,
     `> ${SITE_DESCRIPTION}`,
     ``,
+    ...ACCESS_SECTION,
     `## Documentation`,
     ``,
     `Learn what Avo is, how the tracking plan works, and how humans and AI agents use it together to design, implement, and govern analytics.`,
