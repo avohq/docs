@@ -194,8 +194,8 @@ Check out the Type Safe Code, unit tests and CI part of this documentation to le
 
 ## Destinations
 
-Destinations are analytics platforms you send events to.  
-In Avo you can use **any** event-based analytics destination.
+Destinations are the tools you send events to: analytics platforms, customer data platforms, data warehouses, ad platforms, engagement tools and storage.  
+In Avo you can use **any** event-based destination.
 
 ### Creating a destination
 
@@ -205,9 +205,22 @@ To create a destination press “Add Destination” button in the “Sources” 
 
 Then you’ll see a configuration dialog, define necessary config and press “Create Destination”
 
-Can't find your analytics tool in the list of available destinations? In that case you can pick the "Custom" destination type and give a descriptive name.
+The list is grouped into sections, and you can search it by name or section. Can't find your tool? Pick the "Other" type at the end of its section, or the "Custom" type, and give it a descriptive name.
 
 ![Destination configuration](/images/destination-configuration.png)
+
+### Warehouses, ad platforms, engagement tools and storage
+
+Besides analytics tools and customer data platforms, the destination list has these sections. Each one ends with its own "Other" type, so a tool that isn't listed still fits:
+
+- **Data Warehouses:** BigQuery, Snowflake, Databricks, Amazon Redshift, or Other warehouse.
+- **Ad Platforms:** Meta Conversions API, Google Ads, TikTok Events API, Snapchat Conversions API, Pinterest Conversions API, LinkedIn Conversions API, AppsFlyer, or Other ad platform.
+- **Engagement & CRM:** Braze, Intercom, Zendesk Connect, Customer.io, Iterable, HubSpot, Salesforce Marketing Cloud, or Other engagement tool.
+- **Storage:** Amazon S3, Google Cloud Storage, or Other storage.
+
+Analytics Tools and Customer Data Platforms end with "Other analytics tool" and "Other CDP". Permutive is listed under Customer Data Platforms.
+
+AppsFlyer, Braze, Intercom and Zendesk Connect work as they did before: Avo Managed where Codegen supports them on your platform, otherwise a Destination Interface. Avo has no SDK code for any of the other types in these sections. Codegen treats each of them exactly like "Custom": your source gets a [Destination Interface](/reference/avo-codegen/destinations) for it, which you implement to send the events on. Often the events reach these tools through a [gateway](/data-design/avo-tracking-plan/gateways) instead.
 
 ### Managing destinations in the tracking plan
 
