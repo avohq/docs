@@ -220,7 +220,7 @@ Besides analytics tools and customer data platforms, the destination list has th
 
 Analytics Tools and Customer Data Platforms end with "Other analytics tool" and "Other CDP". Permutive is listed under Customer Data Platforms.
 
-Avo has no SDK code for these types. Codegen treats each one exactly like "Custom": your source gets a [Destination Interface](/reference/avo-codegen/destinations) for it, which you implement to send the events on. Often the events reach these tools through a [gateway](/data-design/avo-tracking-plan/gateways) instead.
+AppsFlyer, Braze, Intercom and Zendesk Connect work as they did before: Avo Managed where Codegen supports them on your platform, otherwise a Destination Interface. Avo has no SDK code for any of the other types in these sections. Codegen treats each of them exactly like "Custom": your source gets a [Destination Interface](/reference/avo-codegen/destinations) for it, which you implement to send the events on. Often the events reach these tools through a [gateway](/data-design/avo-tracking-plan/gateways) instead.
 
 ### Managing destinations in the tracking plan
 
