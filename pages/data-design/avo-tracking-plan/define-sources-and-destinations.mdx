@@ -194,8 +194,8 @@ Check out the Type Safe Code, unit tests and CI part of this documentation to le
 
 ## Destinations
 
-Destinations are analytics platforms you send events to.  
-In Avo you can use **any** event-based analytics destination.
+Destinations are the tools you send events to: analytics platforms, customer data platforms, data warehouses, ad platforms, engagement tools and storage.  
+In Avo you can use **any** event-based destination.
 
 ### Creating a destination
 
@@ -205,9 +205,20 @@ To create a destination press “Add Destination” button in the “Sources” 
 
 Then you’ll see a configuration dialog, define necessary config and press “Create Destination”
 
-Can't find your analytics tool in the list of available destinations? In that case you can pick the "Custom" destination type and give a descriptive name.
+You can search the list by name or [destination type](#destination-types). Can't find your tool? Pick the "Other" at the end of its type, or the "Other" at the very end of the list for a tool that fits no type, and give it a descriptive name.
 
 ![Destination configuration](/images/destination-configuration.png)
+
+### Destination types
+
+The destination list is grouped by type. Each type ends with its own "Other", so a tool that isn't listed still fits:
+
+- **Analytics Tools:** Google Analytics 4, Mixpanel, Amplitude, Firebase Analytics, Adobe Analytics, Adobe Experience Platform, FullStory, PostHog, Pendo, Heap, or Other analytics tool.
+- **Customer Data Platforms:** Segment, Freshpaint, RudderStack, Snowplow, mParticle, Permutive, or Other CDP. A CDP that routes your events on to other tools is best modelled as a [gateway](/data-design/avo-tracking-plan/gateways), with those tools as its destinations.
+- **Data Warehouses:** BigQuery, Snowflake, Databricks, Amazon Redshift, or Other warehouse.
+- **Ad Platforms:** Meta Conversions API, Google Ads, TikTok Events API, Snapchat Conversions API, Pinterest Conversions API, LinkedIn Conversions API, AppsFlyer, or Other ad platform.
+- **Engagement & CRM:** Braze, Intercom, Zendesk Connect, Customer.io, Iterable, HubSpot, Salesforce Marketing Cloud, or Other engagement tool.
+- **Storage:** Amazon S3, Google Cloud Storage, or Other storage.
 
 ### Managing destinations in the tracking plan
 
