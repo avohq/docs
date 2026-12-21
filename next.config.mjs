@@ -18,6 +18,12 @@ const nextConfig = {
         ],
       },
       {
+        source: '/sitemap.xml',
+        headers: [
+          { key: 'Content-Type', value: 'application/xml; charset=utf-8' },
+        ],
+      },
+      {
         source: '/:file(llms\\.txt|llms-full\\.txt)',
         headers: [
           { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
